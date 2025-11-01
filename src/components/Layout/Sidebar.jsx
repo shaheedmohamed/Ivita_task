@@ -20,6 +20,12 @@ const Sidebar = ({ onCategorySelect, onBrandSelect, selectedCategory, selectedBr
   const isRTL = language === 'ar';
   const ChevronIcon = isRTL ? ChevronLeft : ChevronRight;
 
+  // Organize categories into parent and subcategories
+  const mainCategories = categories?.filter(cat => cat.parent_id === null) || [];
+  const getSubcategories = (parentId) => {
+    return categories?.filter(cat => cat.parent_id === parentId) || [];
+  };
+
   return (
     <aside className="sidebar">
       {/* Categories Section */}
@@ -37,18 +43,37 @@ const Sidebar = ({ onCategorySelect, onBrandSelect, selectedCategory, selectedBr
                 {t('allCategories')}
               </button>
             </li>
-            {categories?.map((category) => (
-              <li key={category.id}>
-                <button
-                  onClick={() => onCategorySelect(category.id)}
-                  className={`sidebar-item ${selectedCategory === category.id ? 'active' : ''}`}
-                >
-                  {language === 'ar' 
-                    ? (category.Langs?.find(l => l.lang === 'ar')?.name || category.name) 
-                    : (category.Langs?.find(l => l.lang === 'en')?.name || category.name)}
-                </button>
-              </li>
-            ))}
+            {mainCategories?.map((category) => {
+              const subcategories = getSubcategories(category.id);
+              return (
+                <li key={category.id}>
+                  <button
+                    onClick={() => onCategorySelect(category.id)}
+                    className={`sidebar-item ${selectedCategory === category.id ? 'active' : ''}`}
+                  >
+                    {language === 'ar' 
+                      ? (category.Langs?.find(l => l.lang === 'ar')?.name || category.name) 
+                      : (category.Langs?.find(l => l.lang === 'en')?.name || category.name)}
+                  </button>
+                  {subcategories.length > 0 && (
+                    <ul className="sidebar-sublist">
+                      {subcategories.map((subcat) => (
+                        <li key={subcat.id}>
+                          <button
+                            onClick={() => onCategorySelect(subcat.id)}
+                            className={`sidebar-item sidebar-subitem ${selectedCategory === subcat.id ? 'active' : ''}`}
+                          >
+                            {language === 'ar' 
+                              ? (subcat.Langs?.find(l => l.lang === 'ar')?.name || subcat.name) 
+                              : (subcat.Langs?.find(l => l.lang === 'en')?.name || subcat.name)}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

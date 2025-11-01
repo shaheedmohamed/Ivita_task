@@ -131,6 +131,31 @@ body {
   list-style: none;
 }
 
+.sidebar-list > li {
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-sublist {
+  list-style: none;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  padding-left: 0;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  border-right: 3px solid #667eea;
+}
+
+.rtl .sidebar-sublist {
+  border-right: 3px solid #667eea;
+  border-left: none;
+}
+
+.ltr .sidebar-sublist {
+  border-left: 3px solid #667eea;
+  border-right: none;
+}
+
 .sidebar-item {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -143,6 +168,46 @@ body {
   transition: all 0.2s ease;
   font-size: 0.95rem;
   color: #555;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-subitem {
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 400;
+  border-radius: 6px;
+  position: relative;
+}
+
+.rtl .sidebar-subitem {
+  padding-right: 1.5rem;
+  padding-left: 1rem;
+}
+
+.ltr .sidebar-subitem {
+  padding-left: 1.5rem;
+  padding-right: 1rem;
+}
+
+.sidebar-subitem::before {
+  content: '•';
+  position: absolute;
+  color: #667eea;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.rtl .sidebar-subitem::before {
+  right: 0.75rem;
+}
+
+.ltr .sidebar-subitem::before {
+  left: 0.75rem;
 }
 
 .sidebar-item:hover {
@@ -150,10 +215,25 @@ body {
   color: #667eea;
 }
 
+.sidebar-subitem:hover {
+  background: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
 .sidebar-item.active {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   font-weight: 600;
+}
+
+.sidebar-subitem.active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+  color: white;
+  font-weight: 500;
+}
+
+.sidebar-subitem.active::before {
+  color: white;
 }
 
 /* Products Grid */

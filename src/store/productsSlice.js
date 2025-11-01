@@ -13,7 +13,7 @@ export const fetchProductDetails = createAsyncThunk(
   'products/fetchDetails',
   async (id) => {
     const response = await productsAPI.getProductDetails(id);
-    return response.data.data;
+    return response.data;
   }
 );
 
